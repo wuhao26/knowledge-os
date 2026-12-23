@@ -23,3 +23,6 @@ config/
 
 # 冻结版自检输出（`--self-test` 默认写到 exe 旁 / 仓库根）
 selftest.log
+
+# CI 里 tee 出来的回归日志
+test.log

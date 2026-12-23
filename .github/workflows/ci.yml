@@ -48,4 +48,14 @@ jobs:
         run: python scripts/check_arch.py
 
       - name: 全量回归
-        run: python tests/ci.py --skip-lock --jobs 1
+        shell: pwsh
+        run: |
+          python tests/ci.py --skip-lock --jobs 1 2>&1 | Tee-Object -FilePath test.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            # 把失败用例名提到注解里：Actions 日志要登录才能看，注解是公开可读的
+            Select-String -Path test.log -Pattern '^\s+FAIL\s+|^—— .+\(exit=' |
+              Select-Object -First 6 |
+              ForEach-Object { "::error title=测试失败::$($_.Line.Trim())" }
+          }
+          exit $code

@@ -53,9 +53,11 @@ jobs:
           python tests/ci.py --skip-lock --jobs 1 2>&1 | Tee-Object -FilePath test.log
           $code = $LASTEXITCODE
           if ($code -ne 0) {
-            # 把失败用例名提到注解里：Actions 日志要登录才能看，注解是公开可读的
-            Select-String -Path test.log -Pattern '^\s+FAIL\s+|^—— .+\(exit=' |
-              Select-Object -First 6 |
-              ForEach-Object { "::error title=测试失败::$($_.Line.Trim())" }
+            # 把失败段落的完整输出提成注解：Actions 日志要登录才能看，注解公开可读。
+            # 工作流命令要转义 % 与换行，否则内容会被截断
+            $raw = Get-Content -LiteralPath test.log -Raw -Encoding utf8
+            $body = $raw.Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A')
+            if ($body.Length -gt 12000) { $body = $body.Substring($body.Length - 12000) }
+            Write-Output "::error title=回归失败（尾部 12000 字）::$body"
           }
           exit $code

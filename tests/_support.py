@@ -31,7 +31,9 @@ def mkdtemp(prefix: str = "knowledge_os-") -> Path:
     脚本里别直接 `tempfile.mkdtemp`：那个没人收，一轮全量跑完会在 %TEMP% 里留下
     几十份知识库副本，跑几天就是上千个目录。
     """
-    path = Path(tempfile.mkdtemp(prefix=prefix))
+    # resolve() 不是多余的：CI 上 %TEMP% 可能是 junction 或 8.3 短名，
+    # 目录树、状态文件里的路径会被规范化成另一种写法，随后 relative_to 与等值比较全落空
+    path = Path(tempfile.mkdtemp(prefix=prefix)).resolve()
     _TEMPS.append(path)
     return path
 

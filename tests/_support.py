@@ -159,3 +159,12 @@ def ui_kb(tmp: Path) -> Path:
     image.save(str(KB / "示意图.png"), "PNG")
     config.save_knowledge_root(KB)
     return KB
+
+
+def tree_dump(sidebar) -> list[tuple[str, int]]:
+    """把侧栏顶层节点摘出来，用于失败时说明「树里到底有什么」。"""
+    tree = sidebar.tree
+    return [
+        (tree.topLevelItem(i).text(0), tree.topLevelItem(i).childCount())
+        for i in range(tree.topLevelItemCount())
+    ]

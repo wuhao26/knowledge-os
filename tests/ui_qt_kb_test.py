@@ -81,9 +81,11 @@ print(
 )
 assert "原子笔记" in kp.editor.toPlainText()
 current = KB / "项目" / "知识管理.md"
-# 最近打开是异步落盘的：慢机器上 processEvents 一次还不够，等它进场
-assert wait_until(app, lambda: current in kp.state.recent_paths()[:1], 10.0), (
-    kp.state.recent_paths()[:3]
+# 最近打开是异步落盘的：慢机器上 processEvents 一次还不够，等它进场。
+# 只断言「被记住了」，不锁第一条——同一秒里连续打开多个文件时排序本就无定论
+assert wait_until(app, lambda: current in kp.state.recent_paths(), 10.0), (
+    kp.state.recent_paths()[:3],
+    current,
 )
 kp.sidebar.set_mode("recent", emit=True)
 app.processEvents()

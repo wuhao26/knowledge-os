@@ -12,3 +12,5 @@ PySide6_Essentials==6.12.1
 PySide6_Pdf==6.12.1.140
 Send2Trash==2.2.0
 shiboken6==6.12.1
+# Python 3.11 之前没有标准库 tomllib，config 靠它读写 TOML；3.11+ 不装（CPython 全平台通用轮子）
+tomli==2.5.0 ; python_version < "3.11"

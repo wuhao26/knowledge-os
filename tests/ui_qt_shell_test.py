@@ -16,7 +16,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
-from _support import check_font_stack, finish, mkdtemp, ui_kb  # noqa: E402
+from _support import check_font_stack, finish, mkdtemp, ui_kb, wait_until  # noqa: E402
 
 import knowledge_os.config as config  # noqa: E402
 
@@ -155,6 +155,10 @@ assert (margins.left(), margins.top(), margins.right(), margins.bottom()) == (0,
 assert kp.splitter.geometry().left() == 0 and kp.splitter.geometry().top() == 0
 print("知识库贴边: ok")
 target = KB / "想法碎片.txt"
+# 侧栏懒加载：条目要等树建出来才存在，慢机器上可能晚几拍
+assert wait_until(app, lambda: kp._find_item(target) is not None, 15.0), sorted(
+    p.name for p in KB.iterdir()
+)
 item = kp._find_item(target)
 item.setText(0, "想法碎片2")
 for _ in range(6):

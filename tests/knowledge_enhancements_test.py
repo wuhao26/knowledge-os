@@ -64,6 +64,8 @@ def main() -> None:
     assert wiki_target_at("看 [[b|乙]] 这里", 5) == "b"
     assert wiki_target_at("看 [[b]] 这里", 5) == "b"
     assert wiki_target_at("看 [[b]] 这里", 0) is None
+    # 双链解析靠树里的条目：侧栏懒加载，目标没就位时跳转无从谈起
+    assert wait_until(app, lambda: kp._find_item(KB / "b.md") is not None, 15.0), "树里没有 b.md"
     kp.text_view.editor.wikiRequested.emit("b")
     # 双链跳转走的是排队打开：并行时事件晚到，等它落定再断言
     assert wait_until(app, lambda: kp.current_path == KB / "b.md", 15.0), (

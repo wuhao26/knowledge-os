@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -48,13 +49,35 @@ def find_ruff() -> str | None:
     return shutil.which("ruff")
 
 
+def python_marker_ok(marker: str) -> bool:
+    """锁里的环境标记只有 `python_version <op> "x.y"` 这一种写法，认不出来就报错而不是猜。"""
+    m = re.fullmatch(r"""\s*python_version\s*(<=|>=|==|<|>)\s*["'](\d+\.\d+)["']\s*""", marker)
+    if not m:
+        raise SystemExit(f"requirements.lock 里的环境标记认不出来：{marker.strip()!r}")
+    op, want = m.group(1), tuple(int(part) for part in m.group(2).split("."))
+    have = sys.version_info[:2]
+    return {
+        "<": have < want,
+        "<=": have <= want,
+        ">": have > want,
+        ">=": have >= want,
+        "==": have == want,
+    }[op]
+
+
 def read_lock() -> dict[str, str]:
+    """读锁文件；带环境标记且当前解释器不满足的条目直接跳过（如 3.11+ 不需要 tomli）。"""
     pins: dict[str, str] = {}
     for line in LOCK.read_text(encoding="utf-8").splitlines():
         line = line.strip()
-        if not line or line.startswith("#") or "==" not in line:
+        if not line or line.startswith("#"):
             continue
-        name, version = line.split("==", 1)
+        spec, _, marker = line.partition(";")
+        if "==" not in spec:
+            continue
+        name, version = spec.split("==", 1)
+        if marker.strip() and not python_marker_ok(marker):
+            continue
         pins[name.strip().lower()] = version.strip()
     return pins
 

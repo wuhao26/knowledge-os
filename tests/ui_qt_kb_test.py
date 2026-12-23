@@ -16,7 +16,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
-from _support import check_font_stack, finish, mkdtemp, ui_kb  # noqa: E402
+from _support import check_font_stack, finish, mkdtemp, ui_kb, wait_until  # noqa: E402
 
 import knowledge_os.config as config  # noqa: E402
 
@@ -81,7 +81,10 @@ print(
 )
 assert "原子笔记" in kp.editor.toPlainText()
 current = KB / "项目" / "知识管理.md"
-assert kp.state.recent_paths()[0] == current
+# 最近打开是异步落盘的：慢机器上 processEvents 一次还不够，等它进场
+assert wait_until(app, lambda: current in kp.state.recent_paths()[:1], 10.0), (
+    kp.state.recent_paths()[:3]
+)
 kp.sidebar.set_mode("recent", emit=True)
 app.processEvents()
 assert kp.sidebar.mode == "recent"

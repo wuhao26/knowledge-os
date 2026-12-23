@@ -1,0 +1,91 @@
+# 工程元数据 + 工具配置。运行时不读这个文件（依赖以 requirements.lock 为准），
+# 它服务三件事：`pip install -e .` 可装、工具链能认出这是什么项目、ruff 有统一口径。
+# 仓库地址见 [project.urls]；改 GitHub 用户名时只需改这里与 README 里的链接。
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-os"
+dynamic = ["version"]
+description = "本地优先的个人知识库桌面应用：Markdown 笔记 + 多格式只读预览 + 全文搜索，离线、绿色版"
+readme = "README.md"
+# 代码本身只用到 3.9 的语法（ruff target-version = py39），但 PySide6 6.12
+# 的 Requires-Python 是 >=3.10，装得上的最低解释器就是 3.10。
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "isui" }]
+keywords = ["knowledge-base", "markdown", "notes", "local-first", "offline", "pyside6", "desktop"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Editors",
+    "Topic :: Office/Business",
+]
+
+# 只列真正 import 的包；PySide6 元包不列（会连带 Addons 与 WebEngine，见 requirements.txt 注释）
+# 界面只用 Qt 原生控件，不再有第三方皮肤库依赖
+dependencies = [
+    "PySide6-Essentials>=6.6",
+    "PySide6-Pdf>=6.6",
+    "Send2Trash>=1.8",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.urls]
+Homepage = "https://github.com/wuhao26/knowledge-os"
+Issues = "https://github.com/wuhao26/knowledge-os/issues"
+Source = "https://github.com/wuhao26/knowledge-os"
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pyinstaller>=6.0"]
+
+
+[project.scripts]
+knowledge-os = "knowledge_os.app.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "knowledge_os.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+knowledge_os = ["assets/*"]
+
+[tool.ruff]
+# 与源码里的换行口径一致：100 列不折
+line-length = 100
+target-version = "py39"
+# 打包产物与虚拟环境不扫
+extend-exclude = ["build", "dist", ".venv", "temp"]
+
+[tool.ruff.lint]
+# 只开能在「跑测试之前」抓住真错的规则：
+#   F  未定义名字 / 没用的导入 / 重复定义
+#   E9 语法级错误（E999 等）
+#   I  import 排序（纯风格，但能顺手清掉没人用的导入残留）
+# 不引 pycodestyle 全量（E1/E2/E7 那些换行与空格，改动量远大于收益）。
+select = ["F", "E9", "I"]
+
+[tool.ruff.lint.isort]
+# 与现有写法一致：`import os, subprocess, sys` 这类合并导入保留
+combine-as-imports = true
+force-sort-within-sections = false

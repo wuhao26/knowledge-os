@@ -1,0 +1,14 @@
+# 精确依赖锁：开发与本地打包都按这份装（Python 3.13.16 / Windows 生成，2026-12-20）
+#
+#   python -m venv .venv
+#   .venv\Scripts\pip install --no-deps -r requirements.lock
+#
+# 注意 --no-deps：本文件已是完整闭包，直接按它装即可。
+# 这里只装用得到的 Qt 模块：Core / Gui / Widgets / Svg / Pdf，不装 PySide6 元包。
+#
+# requirements.txt 保留版本区间，给「Python 3.10 或其他平台」用；两边不一致时以本文件为准。
+# 平台差异：PySide6 的 wheel 按平台分装，Linux / macOS 请用同法另生成一份，别跨平台套用。
+PySide6_Essentials==6.12.1
+PySide6_Pdf==6.12.1.140
+Send2Trash==2.2.0
+shiboken6==6.12.1

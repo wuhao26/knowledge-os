@@ -1,0 +1,32 @@
+# 个人知识库 · 本地桌面应用配置模板
+# 程序默认不生成 config.toml，缺项一律走内置默认值；本文件不会被读取。
+# 想改配置：把本文件复制成 config.toml，或直接在「关于」页里编辑。
+
+[storage]
+# 界面状态与搜索缓存的落盘目录，相对路径按程序根目录解析
+data_dir = "data"
+
+[ui]
+window_title = "个人知识库"
+# 界面字体不在这里配：跟随系统字体栈（Windows 用 Segoe UI 系列，macOS 用 SF Pro / 苹方）
+# 首帧后在空闲里预建最近用过的格式视图，最多几种；0 关闭
+warm_views = 3
+
+[knowledge]
+# 知识库文件夹；也可以在界面里点「选择知识库文件夹」，会自动写回这里
+root = ""
+
+[search]
+# 搜索默认在后台线程跑；false 会退回同步实现（旧行为，仅在排查问题时用）
+async = true
+# 一次搜索最多扫多少 MB 正文 / 多少个文件，超了停下并提示「结果可能不完整」
+max_scan_mb = 128
+max_files = 20000
+# 单个文件超过多少 MB 就跳过
+max_file_mb = 5
+# 缓存容量：文件条数（0 = 关闭缓存）/ 总内存 MB
+cache_files = 2000
+cache_mb = 100
+# 正文落盘缓存：关掉应用后正文还在，下次启动首搜只做校验（0 关闭 / 上限 MB）
+disk_cache = true
+disk_cache_mb = 64

@@ -1,0 +1,5 @@
+# 文本统一 LF，二进制按原样存，避免 Windows / macOS 之间来回改行尾
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.lock text eol=lf

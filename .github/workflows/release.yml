@@ -1,0 +1,37 @@
+name: Release
+
+# 只发源码：不构建、不上传任何二进制。
+# 推 v* tag 时用 CHANGELOG 当正文建一个 Release；GitHub 会给 tag 自动附上源码
+# zip / tar.gz，这就是本项目的全部发布附件。想要 exe 请自行本地打包
+# （scripts/build.ps1，依赖见 requirements.lock）。
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要建 Release 的 tag（如 v0.1.0，需已存在）
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: create release (source only)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: 建 Release（正文取自 CHANGELOG，无构建产物）
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: ${{ github.event.inputs.tag || github.ref_name }}
+          body_path: CHANGELOG.md
+          draft: false
+          prerelease: false

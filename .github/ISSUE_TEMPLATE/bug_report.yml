@@ -1,0 +1,51 @@
+name: Bug 报告
+description: 程序行为不对、报错、崩溃、样式错乱
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提之前请先确认：用的是最新发布版？问题能用一份**最小样例文件**复现？
+        安全相关问题请走 SECURITY.md 的私密渠道，不要在这里贴。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 「关于」页里的版本号，或压缩包文件名
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 系统
+      placeholder: Windows 11 23H2 / macOS 14.5（Apple Silicon）
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动开始，一步一步写；涉及具体文件的说明文件类型与大小
+      placeholder: |
+        1. 启动程序，知识库指向 D:\Notes
+        2. 双击 sample.pdf
+        3. 滚动到第 3 页，缩放调到 150%
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望 / 实际
+      placeholder: |
+        期望：内容随缩放放大
+        实际：页面白屏，日志窗口无输出
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 截图、`data/` 下相关日志、是否只在特定主题（深/浅）下出现
+    validations:
+      required: false

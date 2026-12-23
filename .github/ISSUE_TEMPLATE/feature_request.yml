@@ -1,0 +1,34 @@
+name: 功能建议
+description: 想要一个新能力，或想改现有行为
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        项目有意保持小而可维护：**明确不做**云同步、账号体系。
+        这三类建议会被直接关闭，请不要提。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的具体麻烦
+      description: 描述场景与现在的做法，不要先给方案
+      placeholder: 我每天要往 30 篇笔记里补同一个链接，现在只能一篇篇打开粘。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望的解法
+      description: 一句话说清入口在哪、点了之后发生什么
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 只影响我自己的一种用法
+        - 会影响大部分人的日常操作
+        - 会改动数据格式或配置文件
+    validations:
+      required: true

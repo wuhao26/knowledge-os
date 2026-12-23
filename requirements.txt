@@ -1,0 +1,11 @@
+# 运行期依赖的唯一权威清单（精确版本见 requirements.lock；pyproject.toml 的
+# `[project].dependencies` 与这里保持一致，供 pip install 使用）。
+# Qt 版界面：只装用得到的模块（Core / Gui / Widgets / Svg / Pdf）。
+# 不写 PySide6 元包——它会连带装 Addons（39MB）与 WebEngine（126MB），本项目一样都用不到。
+# 界面只用 Qt 原生控件，纹理 / 图标 / 磨砂这类第三方皮肤库一律不引。
+PySide6-Essentials>=6.6
+PySide6-Pdf>=6.6
+# Python 3.11 之前没有标准库 tomllib（config 与关于页靠它读写 TOML）
+tomli>=2.0; python_version < "3.11"
+# 删除文件 / 文件夹时走系统回收站，而不是永久删除
+Send2Trash>=1.8

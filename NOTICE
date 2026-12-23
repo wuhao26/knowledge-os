@@ -1,0 +1,65 @@
+knowledge_os — 第三方组件与许可证说明
+=====================================
+
+本项目源码以 MIT 许可证发布（见 LICENSE）。
+
+本文件列出随源码与二进制产物一同分发的第三方组件、版本、许可证，以及分发时
+需要履行的义务。各许可证的完整正文放在 licenses/ 目录，逐条对应。
+
+一、运行期依赖（随二进制产物分发）
+----------------------------------
+
+1. PySide6-Essentials / PySide6-Pdf / shiboken6
+   版本：6.12.1 / 6.12.1.140 / 6.12.1
+   许可证：LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only（Qt for Python 三选一，
+           本项目按 LGPL-3.0 使用）
+   正文：licenses/LGPL-3.0.txt
+   义务（LGPL-3.0 第 4、5 条）：
+   - 采用动态链接：产物为 PyInstaller 文件夹版（onedir），Qt 的 DLL 平铺在
+     安装目录中，用户可自行替换为修改过的版本，满足「可替换库」要求；
+   - 随产物附带本文件与 LGPL-3.0 正文，并写明所用版本；
+   - 提供 Qt 源码获取渠道：https://download.qt.io/ （对应版本的 qtbase 等模块）。
+     需要 Qt 修改版源码或书面要约时，可通过项目仓库的 issue 索取。
+   说明：Qt 也提供商业许可（见各 wheel 内的 LicenseRef-Qt-Commercial.txt），
+        本项目不使用商业许可分支。
+
+2. Send2Trash
+   版本：2.2.0
+   许可证：BSD-3-Clause
+   版权声明（分发时须原样保留）：
+       Copyright (c) 2017, Virgil Dupras
+       All rights reserved.
+   正文：licenses/BSD-3-Clause-Send2Trash.txt
+
+3. tomli（仅 Python < 3.11 需要；3.11+ 用标准库 tomllib）
+   版本：2.0+
+   许可证：MIT
+   版权声明（分发时须原样保留）：
+       Copyright (c) 2021 Taneli Hukkinen
+   正文：licenses/MIT-tomli.txt
+
+4. PyInstaller（bootloader 会被编译进 knowledge_os.exe，属随产物分发）
+   版本：6.22.3（仅打包时安装，不进入 Python 运行期）
+   许可证：GPL-2.0-or-later WITH Bootloader-exception
+   正文：licenses/GPL-2.0-with-Bootloader-exception.txt
+   义务：Bootloader Exception 明确允许无限制地链接或嵌入 bootloader，并分发
+        由此产生的可执行文件，不要求公开本项目源码；分发时保留 GPL 正文即可。
+
+二、仅开发/构建期使用（不进入发布产物，无需随产物分发）
+--------------------------------------------------------
+
+- ruff（MIT）：静态检查与格式化
+- pre-commit（MIT）：提交钩子
+- pyinstaller-hooks-contrib（Apache-2.0）：PyInstaller 的第三方 hooks
+
+三、界面说明
+------------
+
+程序界面只使用 Qt 自带的控件与系统调色板，不含第三方皮肤库、第三方图标包或
+第三方字体文件。assets/ 下的应用图标为本项目自有素材。
+
+四、打包说明
+------------
+
+发布二进制产物时，请把 LICENSE、本文件与整个 licenses/ 目录一起放进压缩包
+（knowledge_os.spec 已把它们打进产物，`scripts/build.ps1` 会把它们摆到 exe 旁边；本仓库只发源码，二进制由使用者自行打包）。

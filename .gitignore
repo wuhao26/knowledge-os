@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+*.db
+*.db-wal
+*.db-shm
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+build/
+dist/
+*.spec
+!knowledge_os.spec
+
+# 运行时生成的个人配置（模板见 config.example.toml）
+config.toml
+
+# 旧皮肤库运行时写过自己的配置目录（主题模式、字体族）；现在不再生成，留着忽略防残留
+config/
+
+# 冻结版自检输出（`--self-test` 默认写到 exe 旁 / 仓库根）
+selftest.log

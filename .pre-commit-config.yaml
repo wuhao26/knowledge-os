@@ -1,0 +1,20 @@
+# 提交前钩子。安装：pip install pre-commit && pre-commit install
+# 首次 `pre-commit run --all-files` 会做一次全仓格式化，请单独提交这次改动。
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-toml
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+        exclude: ^(LICENSE|NOTICE|licenses/)
+      - id: trailing-whitespace
+        exclude: ^(LICENSE|NOTICE|licenses/)

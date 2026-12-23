@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (windows, py${{ matrix.python }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.10 是依赖允许的最低版本（PySide6 6.12 的 Requires-Python 是 >=3.10）
+        python: ["3.10", "3.13"]
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: 安装依赖（按锁文件，不带传递依赖）
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-deps -r requirements.lock
+
+      - name: 静态检查
+        run: |
+          pip install ruff
+          ruff check src tests run.py scripts
+
+      - name: 架构自检
+        run: python scripts/check_arch.py
+
+      - name: 全量回归
+        run: python tests/ci.py --skip-lock --jobs 1
